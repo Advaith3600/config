@@ -124,6 +124,18 @@ location /api {
 }
 ```
 
+## Windows 
+
+```powershell
+winget install clink
+
+$clinkScriptsPath = "$env:LOCALAPPDATA\clink"
+$zoxideLuaUrl = "https://raw.githubusercontent.com/shunsambongi/clink-zoxide/refs/heads/master/zoxide.lua"
+New-Item -ItemType Directory -Force -Path $clinkScriptsPath | Out-Null
+Invoke-WebRequest -Uri $zoxideLuaUrl -OutFile "$clinkScriptsPath\zoxide.lua"
+Write-Host "clink-zoxide installed successfully!"
+```
+
 ## Quick Links
 
 - [NeoVim](https://github.com/neovim/neovim/blob/master/INSTALL.md)
