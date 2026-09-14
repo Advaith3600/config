@@ -1,0 +1,94 @@
+# ~/.aerospace.toml
+config-version = 2
+
+accordion-padding = 10
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# Move mouse to center of newly focused monitor
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+[gaps]
+inner.horizontal = 8
+inner.vertical = 8
+outer.left = 8
+outer.right = 8
+outer.top = 8
+outer.bottom = 8
+
+# Pin workspaces to monitors 
+# [workspace-to-monitor-force-assignment]
+# 1 = 1
+# 2 = 1
+# 3 = 2
+# 4 = 2
+
+[mode.main.binding]
+# Focus Windows (Super + Vim keys)
+cmd-ctrl-alt-shift-h = 'focus left'
+cmd-ctrl-alt-shift-j = 'focus down'
+cmd-ctrl-alt-shift-k = 'focus up'
+cmd-ctrl-alt-shift-l = 'focus right'
+
+# Move Windows (Super + Arrow keys)
+cmd-ctrl-alt-shift-left = 'move left'
+cmd-ctrl-alt-shift-down = 'move down'
+cmd-ctrl-alt-shift-up = 'move up'
+cmd-ctrl-alt-shift-right = 'move right'
+
+# Workspaces (Super + Numbers)
+cmd-ctrl-alt-shift-1 = 'workspace 1'
+cmd-ctrl-alt-shift-2 = 'workspace 2'
+cmd-ctrl-alt-shift-3 = 'workspace 3'
+cmd-ctrl-alt-shift-4 = 'workspace 4'
+
+# Move Window to Workspace, and follow it there (Super + Letter keys)
+cmd-ctrl-alt-shift-u = 'move-node-to-workspace 1 --focus-follows-window'
+cmd-ctrl-alt-shift-i = 'move-node-to-workspace 2 --focus-follows-window'
+cmd-ctrl-alt-shift-o = 'move-node-to-workspace 3 --focus-follows-window'
+cmd-ctrl-alt-shift-p = 'move-node-to-workspace 4 --focus-follows-window'
+
+# Switch monitor focus only (no window movement)
+cmd-ctrl-alt-shift-n = 'focus-monitor left'
+cmd-ctrl-alt-shift-m = 'focus-monitor right'
+
+# Move focused window to another monitor
+cmd-ctrl-alt-shift-comma = 'move-node-to-monitor left'
+cmd-ctrl-alt-shift-period = 'move-node-to-monitor right'
+
+# Layouts & Toggles
+cmd-ctrl-alt-shift-f = 'fullscreen'
+cmd-ctrl-alt-shift-t = 'layout tiles'
+cmd-ctrl-alt-shift-s = 'layout v_accordion'
+
+# Enter resize mode
+cmd-ctrl-alt-shift-r = 'mode resize'
+
+# Enter service mode
+cmd-ctrl-alt-shift-semicolon = 'mode service'
+
+[mode.resize.binding]
+h = 'resize width -50'
+j = 'resize height +50'
+k = 'resize height -50'
+l = 'resize width +50'
+enter = 'mode main'
+esc = 'mode main'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+
+# Join windows into an adjacent split (custom layout building)
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']
+
+# App rules
+[[on-window-detected]]
+if.app-id = 'app.zen-browser.zen'
+run = 'move-node-to-workspace 1'
+
